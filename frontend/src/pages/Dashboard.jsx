@@ -158,7 +158,7 @@ export default function Dashboard() {
         <div className="bg-white rounded-lg shadow-sm border border-gray-100 p-6">
           <h3 className="text-sm font-semibold text-primary-800 mb-4">Sales Trend (Last 7 Days)</h3>
           {salesData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={240}>
+            <ResponsiveContainer width="100%" height={300}>
               <LineChart data={salesData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                 <XAxis dataKey="name" tick={{ fontSize: 12 }} stroke="#9ca3af" />
@@ -174,7 +174,7 @@ export default function Dashboard() {
                 />
                 <Line
                   type="monotone"
-                  dataKey="total"
+                  dataKey="sales"
                   stroke="#4A8B5C"
                   strokeWidth={2}
                   dot={{ fill: '#4A8B5C', r: 4 }}
@@ -195,7 +195,7 @@ export default function Dashboard() {
             Expenses Trend (Last 7 Days)
           </h3>
           {expenseData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={240}>
+            <ResponsiveContainer width="100%" height={300}>
               <BarChart data={expenseData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                 <XAxis dataKey="name" tick={{ fontSize: 12 }} stroke="#9ca3af" />
@@ -209,7 +209,7 @@ export default function Dashboard() {
                   }}
                   formatter={(value) => [formatCurrency(value), 'Expenses']}
                 />
-                <Bar dataKey="total" fill="#B91C1C" radius={[4, 4, 0, 0]} opacity={0.8} />
+                <Bar dataKey="expenses" fill="#B91C1C" radius={[4, 4, 0, 0]} opacity={0.8} />
               </BarChart>
             </ResponsiveContainer>
           ) : (
@@ -247,7 +247,7 @@ export default function Dashboard() {
                       <td className="py-2.5 px-3 text-gray-500">{i + 1}</td>
                       <td className="py-2.5 px-3 text-primary-800 font-medium">{p.name}</td>
                       <td className="py-2.5 px-3 text-right text-gray-600">
-                        {p.total_quantity || p.quantity_sold || 0}
+                        {p.total_sold || p.total_quantity || p.quantity_sold || 0}
                       </td>
                     </tr>
                   ))}

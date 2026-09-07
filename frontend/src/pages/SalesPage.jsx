@@ -134,7 +134,7 @@ export default function SalesPage() {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4 h-[calc(100vh-8rem)]">
+    <div className="flex flex-col lg:flex-row gap-4 xl:gap-6 h-[calc(100vh-8rem)]">
       {/* Left Panel - Product Grid */}
       <div className="flex-[3] flex flex-col min-w-0">
         {/* Search */}
@@ -165,7 +165,7 @@ export default function SalesPage() {
               <p className="text-sm">No products found</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 xl:gap-4">
               {products.map((product) => {
                 const inCart = cart.find((i) => i.product_id === product.id);
                 const stock = product.current_stock ?? 0;
@@ -212,7 +212,7 @@ export default function SalesPage() {
       </div>
 
       {/* Right Panel - Cart */}
-      <div className="flex-[2] flex flex-col bg-white rounded-lg shadow-sm border border-gray-100 min-w-80 max-w-md lg:max-w-none">
+      <div className="flex-[2] flex flex-col bg-white rounded-lg shadow-sm border border-gray-100 min-w-80 max-w-md lg:max-w-lg xl:max-w-xl 2xl:max-w-2xl">
         {/* Cart Header */}
         <div className="p-4 border-b border-gray-200">
           <div className="flex items-center justify-between">
@@ -322,13 +322,13 @@ export default function SalesPage() {
       {/* Receipt Modal */}
       {receiptData && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 no-print"
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setReceiptData(null);
           }}
         >
-          <div className="bg-white rounded-lg shadow-lg w-full max-w-sm max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between p-4 border-b border-gray-200">
+          <div className="print-receipt bg-white rounded-lg shadow-lg w-full max-w-sm max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-4 border-b border-gray-200 no-print">
               <h3 className="text-base font-semibold text-primary-800">Receipt</h3>
               <div className="flex items-center gap-2">
                 <button
